@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💘</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff0055,#ff9a9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+  transition:0.5s;
+}
+
+.dark{
+  background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+}
+
+.card{
+  text-align:center;
+  padding:25px;
+  animation:pop 1s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(0.6);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+
+h1{font-size:2.3rem;margin-bottom:10px}
+p{opacity:0.9;margin-bottom:15px}
+
+input{
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  width:80%;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+button{
+  padding:14px 30px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:8px;
+}
+
+#yes{background:#00ff9d;box-shadow:0 0 20px #00ff9d}
+#no{background:#ff3b3b;position:absolute}
+
+.toggle{background:#000;color:#fff;font-size:0.9rem}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  animation:float linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+#final{
+  font-size:2rem;
+  animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px white}
+  to{text-shadow:0 0 35px hotpink}
+}
+
+.share{background:#25D366;color:white}
+
+#countdown{font-size:1.1rem;margin-bottom:10px}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2e8faeae8b.mp3">
+</audio>
+
+<div class="card" id="main">
+  <div id="countdown">⏳ Loading love...</div>
+  <h1>Will you be my Valentine? 💖</h1>
+  <p>Your name first 😌</p>
+  <input id="name" placeholder="Your Name 💌">
+  <br>
+  <button id="yes">YES 😍</button>
+  <button id="no">NO 💔</button>
+  <br>
+  <button class="toggle" onclick="toggle()">Neon Mode 🌌</button>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const main=document.getElementById("main");
+const music=document.getElementById("music");
+
+noBtn.addEventListener("touchstart",move);
+noBtn.addEventListener("mouseover",move);
+
+function move(){
+  noBtn.style.left=Math.random()*(innerWidth-120)+"px";
+  noBtn.style.top=Math.random()*(innerHeight-60)+"px";
+  if(Math.random()>0.7) alert("Nice try 😈");
+}
+
+yesBtn.onclick=()=>{
+  const name=document.getElementById("name").value||"My Valentine";
+  music.play();
+  navigator.vibrate?.(300);
+
+  main.innerHTML=`
+  <div id="final">
+    💍 ${name} 💍<br>
+    You’re officially mine 😍💘
+    <br><br>
+    <small>(Secret unlocked 🤫)</small><br>
+    I was hoping you’d say YES 🥹❤️
+    <br><br>
+    <button class="share" onclick="share()">Share 💚</button>
+  </div>`;
+  confetti();
+};
+
+// hearts
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*20+15+"px";
+  h.style.animationDuration=Math.random()*3+4+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},220);
+
+// confetti
+function confetti(){
+  for(let i=0;i<140;i++){
+    const c=document.createElement("div");
+    c.style.position="absolute";
+    c.style.width="8px";
+    c.style.height="8px";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.animation=`fall ${Math.random()*3+2}s linear`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+const s=document.createElement("style");
+s.innerHTML=`@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}`;
+document.head.appendChild(s);
+
+// whatsapp
+function share(){
+  const text="💘 This Valentine link is INSANE 😍👇";
+  window.open("https://wa.me/?text="+encodeURIComponent(text+location.href));
+}
+
+// dark mode
+function toggle(){
+  document.body.classList.toggle("dark");
+}
+
+// countdown
+const vDay=new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const d=vDay-now;
+  const days=Math.floor(d/(1000*60*60*24));
+  document.getElementById("countdown").innerHTML=
+  `💘 ${days} days left for Valentine’s Day`;
+},1000);
+</script>
+
+</body>
+</html>
